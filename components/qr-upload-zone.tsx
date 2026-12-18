@@ -4,11 +4,9 @@ import { useEffect, useState } from "react";
 import {
   ArrowDown01Icon,
   ArrowUp01Icon,
-  ClipboardPasteIcon,
   Delete02Icon,
   Icon,
   Image01Icon,
-  LoaderIcon,
   ScanIcon,
 } from "@/components/ui/icon";
 import { toast } from "sonner";
@@ -29,7 +27,6 @@ import {
   type FileUploadStatus,
 } from "@/components/file-upload-item";
 import { Button } from "@/components/ui/button";
-import { readImageFromClipboard } from "@/lib/clipboard-utils";
 import { useT } from "@/lib/i18n";
 
 export interface UploadItem {
@@ -81,7 +78,6 @@ export function QrUploadZone({
   const isLargeDesktop = useMediaQuery("(min-width: 1024px)");
   const isMac = useIsMac();
   const [expanded, setExpanded] = useState(!defaultCollapsed);
-  const [isPasting, setIsPasting] = useState(false);
 
   const successItems = items.filter((i) => i.status === "success");
   const failedItems = items.filter((i) => i.status === "failed");
@@ -147,36 +143,6 @@ export function QrUploadZone({
       onFilesSelect(imageFiles);
     } else if (e.dataTransfer.files?.length) {
       toast.error(t("upload.toast.dragImagesOnly"));
-    }
-  }
-
-  async function handlePasteImage() {
-    if (isPasting) return;
-    setIsPasting(true);
-    try {
-      const result = await readImageFromClipboard();
-      if (result.ok) {
-        onFilesSelect([result.file]);
-        return;
-      }
-
-      if (result.reason === "no-image") {
-        toast.error(t("upload.toast.noClipboardImage"));
-        return;
-      }
-
-      if (result.reason === "denied") {
-        toast.error(t("upload.toast.clipboardDenied.title"), {
-          description: t("upload.toast.clipboardDenied.description"),
-        });
-        return;
-      }
-
-      toast.error(t("upload.toast.pasteUnsupported.title"), {
-        description: t("upload.toast.pasteUnsupported.description"),
-      });
-    } finally {
-      setIsPasting(false);
     }
   }
 
@@ -366,25 +332,6 @@ export function QrUploadZone({
                     t("upload.dropzone.hint.mobile")
                   )}
                 </p>
-                {!isLargeDesktop && (
-                  <Button
-                    type="button"
-                    variant="default"
-                    className="w-fit"
-                    disabled={isPasting}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      void handlePasteImage();
-                    }}
-                  >
-                    {isPasting ? (
-                      <LoaderIcon size={16} className="size-4" aria-hidden />
-                    ) : (
-                      <Icon icon={ClipboardPasteIcon} size={16} className="size-4" aria-hidden />
-                    )}
-                    {t("upload.dropzone.pasteButton")}
-                  </Button>
-                )}
               </>
               <input
                 ref={fileInputRef}

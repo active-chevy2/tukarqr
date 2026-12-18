@@ -2,14 +2,8 @@
 
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import {
-  Alert02Icon,
-  CheckmarkCircle01Icon,
-  Icon,
-  InformationCircleIcon,
-  LoaderIcon,
-  OctagonXIcon,
-} from "@/components/ui/icon"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { CheckmarkCircle02Icon, InformationCircleIcon, Alert02Icon, MultiplicationSignCircleIcon, Loading03Icon } from "@hugeicons/core-free-icons"
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme()
@@ -20,19 +14,19 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group"
       icons={{
         success: (
-          <Icon icon={CheckmarkCircle01Icon} size={16} className="size-4" />
+          <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={2} className="size-4" />
         ),
         info: (
-          <Icon icon={InformationCircleIcon} size={16} className="size-4" />
+          <HugeiconsIcon icon={InformationCircleIcon} strokeWidth={2} className="size-4" />
         ),
         warning: (
-          <Icon icon={Alert02Icon} size={16} className="size-4" />
+          <HugeiconsIcon icon={Alert02Icon} strokeWidth={2} className="size-4" />
         ),
         error: (
-          <Icon icon={OctagonXIcon} size={16} className="size-4" />
+          <HugeiconsIcon icon={MultiplicationSignCircleIcon} strokeWidth={2} className="size-4" />
         ),
         loading: (
-          <LoaderIcon size={16} className="size-4" />
+          <HugeiconsIcon icon={Loading03Icon} strokeWidth={2} className="size-4 animate-spin" />
         ),
       }}
       style={

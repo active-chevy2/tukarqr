@@ -5,7 +5,6 @@ export const ms: Messages = {
   "nav.footer.ariaLabel": "Footer",
   "nav.footer.about": "Tentang",
   "nav.footer.list": "Senarai",
-  "nav.footer.mcp": "MCP Server",
   "nav.language.ariaLabel": "Pilih bahasa",
   "nav.language.ms": "B. Melayu",
   "nav.language.en": "English",
@@ -23,7 +22,6 @@ export const ms: Messages = {
   "upload.dropzone.title": "Muat naik imej DuitNow QR di sini",
   "upload.dropzone.hint.desktop": "atau tekan {mod}+V untuk tampal",
   "upload.dropzone.hint.mobile": "atau pilih dari galeri",
-  "upload.dropzone.pasteButton": "Tampal Imej",
   "upload.dropzone.aria.desktop":
     "Muat naik imej QR. Letak imej di sini atau tekan Ctrl+V untuk tampal.",
   "upload.dropzone.aria.mobile":
@@ -47,13 +45,6 @@ export const ms: Messages = {
   "upload.item.preview.aria": "Pratonton {fileName}",
   "upload.toast.dragImagesOnly":
     "Sila seret fail imej sahaja (JPG, PNG, HEIC, dll.).",
-  "upload.toast.noClipboardImage": "Tiada imej dalam papan keratan",
-  "upload.toast.clipboardDenied.title": "Kebenaran ditolak",
-  "upload.toast.clipboardDenied.description":
-    "Benarkan akses papan keratan, atau pilih imej dari galeri.",
-  "upload.toast.pasteUnsupported.title": "Tampal imej tidak disokong",
-  "upload.toast.pasteUnsupported.description":
-    "Pelayar ini mungkin tidak menyokong tampal imej. Sila pilih dari galeri.",
   "upload.toast.unsupportedFormat":
     "Format fail tidak disokong. Sila gunakan JPG, PNG atau HEIC.",
   "upload.toast.batchLimit":
@@ -183,100 +174,10 @@ export const ms: Messages = {
   "about.openSource.body":
     "Kod sumber Tukar QR tersedia di GitHub. Anda boleh menyemak implementasi, membantu meningkatkan projek, atau melaporkan isu. Lencana bintang mencerminkan sokongan komuniti terhadap repositori terbuka ini — bukti bahawa alat ini dibangunkan secara terbuka dan boleh dipercayai.",
   "about.openSource.stars": "Bintang",
-  "about.openSource.mcp": "MCP Server",
   "about.openSource.sponsor": "Jadi Sponsor",
   "about.hero.beforeAlt": "QR fizikal asal — kabur dan tidak jelas",
   "about.hero.afterAlt": "QR digital selepas ditukar — jelas dan kemas",
 
-  // mcp
-  "mcp.heading": "TukarQR MCP Server",
-  "mcp.intro":
-    "MCP jauh untuk DuitNow QR. Lampirkan gambar kabur, lama, atau yang baru dirakam dan dapatkan kad Malaysia National QR baharu dalam format TukarQR. Gunakan dari Cursor, Claude Desktop, atau mana-mana klien MCP.",
-  "mcp.image.alt": "TukarQR MCP Server — sambungkan Cursor atau Claude ke alatan DuitNow QR",
-  "mcp.endpoint.label": "Endpoint",
-  "mcp.privacy":
-    "Payload dan imej diproses dalam memori sahaja. Tiada disimpan atau dilog. Bulk dan decode imej dihadkan 10 item, sama seperti laman web.",
-  "mcp.tools.heading": "Alatan",
-  "mcp.tools.table.name": "Nama",
-  "mcp.tools.table.description": "Penerangan",
-  "mcp.tools.validate":
-    "Semak payload yang ditampal ialah DuitNow QR Malaysia yang sah, dan nyatakan sebab jika tidak.",
-  "mcp.tools.parse":
-    "Baca peniaga, bank, jumlah, dan negara daripada payload.",
-  "mcp.tools.details":
-    "Tunjuk medan mentah penuh dalam QR: tag TLV, data pembayaran, dan akaun peniaga bersarang.",
-  "mcp.tools.decodeImage":
-    "Baca payload daripada satu PNG atau JPEG — cetakan kabur, gambar lama, atau rakaman. Tidak melukis kad baharu. HEIC tidak disokong.",
-  "mcp.tools.decodeBulk":
-    "Baca sehingga 10 gambar PNG atau JPEG. Gambar yang gagal tidak menghentikan yang lain.",
-  "mcp.tools.encode":
-    "Lukis kad TukarQR baharu daripada payload yang sah. PNG dipulangkan sebagai imej. Segi empat 1:1 atau potret 3:4. Payload bukan DuitNow ditolak.",
-  "mcp.tools.encodeBulk":
-    "Lukis sehingga 10 kad daripada payload yang sudah sah, dengan satu gaya. Pulangkan ZIP PNG.",
-  "mcp.tools.convert":
-    "Tukar satu PNG atau JPEG yang dilampirkan kepada kad TukarQR baharu dalam satu panggilan: baca gambar, sahkan ia DuitNow Malaysia, kemudian eksport. Guna ini untuk QR kabur, lama, atau yang baru dirakam.",
-  "mcp.tools.convertBulk":
-    "Tukar sehingga 10 gambar kepada kad TukarQR baharu dan pulangkan satu ZIP. Gambar yang gagal tidak menghentikan yang lain.",
-  "mcp.export.heading": "Tetapan eksport (sama seperti laman web)",
-  "mcp.export.layout":
-    "Format eksport: bingkai Malaysia National QR atau QR sahaja (bukan logo DuitNow)",
-  "mcp.export.style": "Gaya QR: modul classic (petak) atau rounded (bulat)",
-  "mcp.export.showBank": "Papar nama bank: ya atau tidak",
-  "mcp.export.bg": "Latar belakang: putih atau lutsinar",
-  "mcp.export.ratio": "Saiz imej: segi empat 1:1 (lalai) atau potret 3:4",
-  "mcp.export.format": "Format fail: PNG (lalai) atau SVG — modul #ec4899",
-  "mcp.export.note":
-    "Teks bar kebangsaan MALAYSIA NATIONAL QR sahaja. Tiada logo DuitNow, PayNet, atau bank disertakan.",
-  "mcp.install.heading": "Pemasangan pantas",
-  "mcp.install.body":
-    "Tambah ini ke ~/.cursor/mcp.json (global) atau .cursor/mcp.json (projek), kemudian mulakan semula Cursor.",
-  "mcp.install.claude":
-    "Claude Desktop: tampal URL endpoint di atas di Settings → Connectors → Add custom connector.",
-  "mcp.install.copy": "Salin",
-  "mcp.install.copied": "Disalin",
-  "mcp.prompts.heading": "Contoh prompt",
-  "mcp.prompts.body":
-    "Salin prompt ke Cursor atau Claude selepas sambung TukarQR MCP, kemudian lampirkan gambar. Contoh ini untuk cetakan kabur, QR lama, atau gambar yang baru dirakam. Hasilnya kad Malaysia National QR baharu dalam format TukarQR.",
-  "mcp.prompts.validateValid.title": "Validate payload",
-  "mcp.prompts.validateValid.text":
-    "Guna TukarQR MCP, validate payload EMVCo DuitNow ini daripada contoh halaman about tukarqr.my dan beritahu sama ada ia valid:\n{payload}",
-  "mcp.prompts.validateInvalid.title": "Validate — negara salah",
-  "mcp.prompts.validateInvalid.text":
-    "Guna TukarQR MCP, validate payload ini dan terangkan mengapa ia bukan DuitNow Malaysia:\n000402025802SG5908Foreign Shop6304ABCD",
-  "mcp.prompts.validateCorrupt.title": "Validate — payload rosak",
-  "mcp.prompts.validateCorrupt.text":
-    "Guna TukarQR MCP, validate payload ini dan terangkan masalahnya. Jangan cipta medan palsu:\n000402025802MY5908Broken",
-  "mcp.prompts.parse.title": "Parse ringkasan",
-  "mcp.prompts.parse.text":
-    "Guna TukarQR MCP, parse payload DuitNow ini daripada contoh halaman about dan beri nama peniaga, bank, jumlah, dan negara:\n{payload}",
-  "mcp.prompts.details.title": "Butiran EMVCo mentah",
-  "mcp.prompts.details.text":
-    "Guna TukarQR MCP, tunjuk butiran EMVCo mentah penuh untuk DuitNow QR halaman about ini (MASJID AN NUR KG PULAU PA) — semua tag TLV, medan pembayaran, dan data akaun peniaga bersarang:\n{payload}",
-  "mcp.prompts.decodeImage.title": "QR lama → kad baharu",
-  "mcp.prompts.decodeImage.text":
-    "Saya lampirkan gambar DuitNow QR lama dari galeri. Ia pudar dan sukar diimbas. Guna TukarQR MCP, jana semula kad bersih dalam format TukarQR dengan butiran pembayaran yang sama. PNG segi empat, lalai laman web. Jangan cipta payload palsu.",
-  "mcp.prompts.decodeBulk.title": "Beberapa gambar → ZIP",
-  "mcp.prompts.decodeBulk.text":
-    "Saya lampirkan sehingga 10 gambar DuitNow QR. Ada yang kabur, ada yang lama, dan ada yang baru dirakam. Guna TukarQR MCP, jana semula setiap satu sebagai kad baharu dalam format TukarQR dan beri satu ZIP. Beritahu gambar yang gagal. PNG atau JPEG sahaja.",
-  "mcp.prompts.encodeDefault.title": "Eksport — lalai laman web",
-  "mcp.prompts.encodeDefault.text":
-    "Guna TukarQR MCP, eksport payload DuitNow halaman about ini sebagai QR bergaya mengikut lalai tukarqr.my (bingkai Malaysia National QR, modul classic, latar putih, nama bank dipapar, PNG segi empat 1:1):\n{payload}",
-  "mcp.prompts.encodeCustom.title": "Eksport — gaya tersuai",
-  "mcp.prompts.encodeCustom.text":
-    "Guna TukarQR MCP, eksport payload DuitNow halaman about ini dengan: layout plain (QR sahaja), qrStyle rounded, showBankName false, outerBg transparent, format svg:\n{payload}",
-  "mcp.prompts.encodeBulk.title": "Eksport bulk ZIP",
-  "mcp.prompts.encodeBulk.text":
-    "Guna TukarQR MCP, eksport payload DuitNow ini sebagai satu ZIP PNG bergaya (maks 10, gaya sama: bingkai duitnow, classic, papar bank, latar putih). Laporkan sebarang kegagalan:\n{payload}\n{payload}",
-  "mcp.prompts.snapshot.title": "Gambar telefon → kad baharu",
-  "mcp.prompts.snapshot.text":
-    "Saya baru rakam DuitNow QR dengan telefon dan lampirkan gambar itu. Guna TukarQR MCP, tukar ia kepada PNG segi empat baharu dalam format Malaysia National QR TukarQR. Kekalkan peniaga dan bank daripada gambar. Jangan lukis semula QR.",
-  "mcp.prompts.fullWorkflow.title": "Gambar kabur → kad baharu",
-  "mcp.prompts.fullWorkflow.text":
-    "Saya lampirkan gambar DuitNow QR yang kabur. Guna TukarQR MCP, jana semula sebagai kad Malaysia National QR baharu dalam format TukarQR: bingkai merah jambu, modul classic, nama bank dipapar, latar putih, PNG segi empat. Guna data pembayaran daripada gambar. Jangan cipta QR palsu.",
-  "mcp.prompts.heic.title": "Rakaman iPhone (HEIC)",
-  "mcp.prompts.heic.text":
-    "Saya rakam DuitNow QR dengan iPhone dan failnya HEIC. Guna TukarQR MCP, beritahu HEIC tidak disokong dan minta saya hantar JPEG atau PNG. Selepas saya lampirkan fail itu, jana semula kad TukarQR baharu.",
-  "mcp.docs.github": "Nota teknikal di GitHub",
 
   // accordion
   "accordion.howItWorks.title": "Bagaimana ia berfungsi",

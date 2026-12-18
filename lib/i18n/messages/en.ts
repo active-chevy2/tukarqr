@@ -5,7 +5,6 @@ export const en: Messages = {
   "nav.footer.ariaLabel": "Footer",
   "nav.footer.about": "About",
   "nav.footer.list": "List",
-  "nav.footer.mcp": "MCP Server",
   "nav.language.ariaLabel": "Choose language",
   "nav.language.ms": "B. Melayu",
   "nav.language.en": "English",
@@ -23,7 +22,6 @@ export const en: Messages = {
   "upload.dropzone.title": "Drop your DuitNow QR image here",
   "upload.dropzone.hint.desktop": "or press {mod}+V to paste",
   "upload.dropzone.hint.mobile": "or choose from your gallery",
-  "upload.dropzone.pasteButton": "Paste Image",
   "upload.dropzone.aria.desktop":
     "Upload a QR image. Drop it here or press Ctrl+V to paste.",
   "upload.dropzone.aria.mobile":
@@ -47,13 +45,6 @@ export const en: Messages = {
   "upload.item.preview.aria": "Preview {fileName}",
   "upload.toast.dragImagesOnly":
     "Drop image files only (JPG, PNG, HEIC, and similar).",
-  "upload.toast.noClipboardImage": "No image in the clipboard",
-  "upload.toast.clipboardDenied.title": "Permission denied",
-  "upload.toast.clipboardDenied.description":
-    "Allow clipboard access, or pick an image from your gallery.",
-  "upload.toast.pasteUnsupported.title": "Paste image not supported",
-  "upload.toast.pasteUnsupported.description":
-    "This browser may not support pasting images. Pick one from your gallery instead.",
   "upload.toast.unsupportedFormat":
     "Unsupported file format. Use JPG, PNG, or HEIC.",
   "upload.toast.batchLimit":
@@ -179,100 +170,10 @@ export const en: Messages = {
   "about.openSource.body":
     "Tukar QR's source code is on GitHub. You can review the implementation, help improve the project, or report issues. The star badge reflects community support for this open repository — a sign the tool is built in the open and can be trusted.",
   "about.openSource.stars": "Star",
-  "about.openSource.mcp": "MCP Server",
   "about.openSource.sponsor": "Become Sponsor",
   "about.hero.beforeAlt": "Original physical QR — blurry and hard to scan",
   "about.hero.afterAlt": "Digital QR after conversion — clear and clean",
 
-  // mcp
-  "mcp.heading": "TukarQR MCP Server",
-  "mcp.intro":
-    "Remote MCP for DuitNow QR. Attach a blurry, old, or snapped photo and get a new Malaysia National QR card in the TukarQR format. Use from Cursor, Claude Desktop, or any MCP client.",
-  "mcp.image.alt": "TukarQR MCP Server — connect Cursor or Claude to DuitNow QR tools",
-  "mcp.endpoint.label": "Endpoint",
-  "mcp.privacy":
-    "Payloads and images are processed in memory only. Nothing is stored or logged. Bulk and image decode are capped at 10 items, same as the website.",
-  "mcp.tools.heading": "Tools",
-  "mcp.tools.table.name": "Tool",
-  "mcp.tools.table.description": "Description",
-  "mcp.tools.validate":
-    "Check a pasted payload is a valid Malaysia DuitNow QR, and say why if it is not.",
-  "mcp.tools.parse":
-    "Read merchant, bank, amount, and country from a payload.",
-  "mcp.tools.details":
-    "Show the full raw fields in a QR: TLV tags, payment data, and the nested merchant account.",
-  "mcp.tools.decodeImage":
-    "Read the payload from one PNG or JPEG — a blurry print, an old photo, or a snapshot. Does not draw a new card. HEIC is not supported.",
-  "mcp.tools.decodeBulk":
-    "Read up to 10 PNG or JPEG photos. A photo that fails does not stop the rest.",
-  "mcp.tools.encode":
-    "Draw a new TukarQR card from a valid payload. PNG is returned as an image. Square 1:1 or portrait 3:4. Non-DuitNow payloads are rejected.",
-  "mcp.tools.encodeBulk":
-    "Draw up to 10 cards from payloads that are already valid, with one shared style. Returns a ZIP of PNGs.",
-  "mcp.tools.convert":
-    "Turn one attached PNG or JPEG into a new TukarQR card in one call: read the photo, check it is Malaysia DuitNow, then export. Use this for a blurry, old, or snapped QR.",
-  "mcp.tools.convertBulk":
-    "Turn up to 10 photos into new TukarQR cards and return one ZIP. A failed photo does not stop the rest.",
-  "mcp.export.heading": "Export settings (same as website)",
-  "mcp.export.layout":
-    "Export format: Malaysia National QR frame or QR only (not a DuitNow logo)",
-  "mcp.export.style": "QR style: classic (square) or rounded modules",
-  "mcp.export.showBank": "Show bank name: on or off",
-  "mcp.export.bg": "Background: white or transparent",
-  "mcp.export.ratio": "Image size: square 1:1 (default) or portrait 3:4",
-  "mcp.export.format": "File format: PNG (default) or SVG — modules use #ec4899",
-  "mcp.export.note":
-    "National bar text is MALAYSIA NATIONAL QR only. No DuitNow, PayNet, or bank logos are embedded.",
-  "mcp.install.heading": "Quick install",
-  "mcp.install.body":
-    "Add this to ~/.cursor/mcp.json (global) or .cursor/mcp.json (project), then restart Cursor.",
-  "mcp.install.claude":
-    "Claude Desktop: paste the endpoint URL above under Settings → Connectors → Add custom connector.",
-  "mcp.install.copy": "Copy",
-  "mcp.install.copied": "Copied",
-  "mcp.prompts.heading": "Example prompts",
-  "mcp.prompts.body":
-    "Copy a prompt into Cursor or Claude after connecting TukarQR MCP, then attach the photo. These cover a blurry print, an old QR, or a picture you just snapped. The result is a new Malaysia National QR card in the TukarQR format.",
-  "mcp.prompts.validateValid.title": "Validate a payload",
-  "mcp.prompts.validateValid.text":
-    "Using TukarQR MCP, validate this DuitNow EMVCo payload from the tukarqr.my about page example and tell me if it is valid:\n{payload}",
-  "mcp.prompts.validateInvalid.title": "Validate — wrong country",
-  "mcp.prompts.validateInvalid.text":
-    "Using TukarQR MCP, validate this payload and explain why it is not a Malaysia DuitNow QR:\n000402025802SG5908Foreign Shop6304ABCD",
-  "mcp.prompts.validateCorrupt.title": "Validate — corrupt payload",
-  "mcp.prompts.validateCorrupt.text":
-    "Using TukarQR MCP, validate this payload and explain what is wrong. Do not invent fields:\n000402025802MY5908Broken",
-  "mcp.prompts.parse.title": "Parse summary",
-  "mcp.prompts.parse.text":
-    "Using TukarQR MCP, parse this DuitNow payload from the about page example and give me the merchant name, bank, amount, and country:\n{payload}",
-  "mcp.prompts.details.title": "Raw EMVCo details",
-  "mcp.prompts.details.text":
-    "Using TukarQR MCP, show the full raw EMVCo details for this about page DuitNow QR (MASJID AN NUR KG PULAU PA) — all TLV tags, payment fields, and nested merchant account data:\n{payload}",
-  "mcp.prompts.decodeImage.title": "Old QR photo → new card",
-  "mcp.prompts.decodeImage.text":
-    "I attached an old DuitNow QR photo from my gallery. It is faded and hard to scan. Using TukarQR MCP, regenerate a clean card in the TukarQR format with the same payment details. Square PNG, website defaults. Do not invent a payload.",
-  "mcp.prompts.decodeBulk.title": "Several photos → ZIP",
-  "mcp.prompts.decodeBulk.text":
-    "I attached up to 10 DuitNow QR photos. Some are blurry, some are old, and some are snapshots. Using TukarQR MCP, regenerate each as a new card in the TukarQR format and give me one ZIP. Tell me which photos failed. PNG or JPEG only.",
-  "mcp.prompts.encodeDefault.title": "Export — website defaults",
-  "mcp.prompts.encodeDefault.text":
-    "Using TukarQR MCP, export this about page DuitNow payload as a styled QR matching tukarqr.my defaults (Malaysia National QR frame, classic modules, white background, bank name shown, square 1:1 PNG):\n{payload}",
-  "mcp.prompts.encodeCustom.title": "Export — custom style",
-  "mcp.prompts.encodeCustom.text":
-    "Using TukarQR MCP, export this about page DuitNow payload with: layout plain (QR only), qrStyle rounded, showBankName false, outerBg transparent, format svg:\n{payload}",
-  "mcp.prompts.encodeBulk.title": "Bulk export ZIP",
-  "mcp.prompts.encodeBulk.text":
-    "Using TukarQR MCP, export these DuitNow payloads as one ZIP of styled PNGs (max 10, shared style: duitnow frame, classic, show bank name, white background). Report any failures:\n{payload}\n{payload}",
-  "mcp.prompts.snapshot.title": "Phone snapshot → new card",
-  "mcp.prompts.snapshot.text":
-    "I just snapped a DuitNow QR with my phone and attached the photo. Using TukarQR MCP, turn it into a new square PNG in the TukarQR Malaysia National QR format. Keep the merchant and bank from the photo. Do not redraw the QR.",
-  "mcp.prompts.fullWorkflow.title": "Blurry photo → new card",
-  "mcp.prompts.fullWorkflow.text":
-    "I attached a blurry DuitNow QR photo. Using TukarQR MCP, regenerate it as a new Malaysia National QR card in the TukarQR format: pink frame, classic modules, bank name shown, white background, square PNG. Use the payment data from the photo. Do not invent a QR.",
-  "mcp.prompts.heic.title": "iPhone snapshot (HEIC)",
-  "mcp.prompts.heic.text":
-    "I snapped a DuitNow QR on my iPhone and the file is HEIC. Using TukarQR MCP, tell me HEIC is not supported and ask me to send a JPEG or PNG. After I attach that file, regenerate a new TukarQR card.",
-  "mcp.docs.github": "Technical notes on GitHub",
 
   // accordion
   "accordion.howItWorks.title": "How it works",
