@@ -1090,7 +1090,7 @@ export function QrApp() {
         <footer className="mx-auto mt-8 flex w-full max-w-[800px] flex-wrap items-center justify-center gap-2">
           <nav aria-label={t("nav.footer.ariaLabel")} className="flex items-center">
             <Button variant="ghost" asChild>
-              <Link href="/tentang">{t("nav.footer.about")}</Link>
+              <Link href="/about">{t("nav.footer.about")}</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link href="/list">{t("nav.footer.list")}</Link>

@@ -7,7 +7,7 @@
 ## Site
 
 - [Home — Tukar QR](https://tukarqr.my): Main tool (decode → validate DuitNow → regenerate QR).
-- [About](https://tukarqr.my/about): Product and privacy context (Malay `/tentang` redirects here).
+- [About](https://tukarqr.my/about): Product and privacy context.
 - [Download](https://tukarqr.my/download): Download/copy flow for regenerated QR artwork (used from the tool; `noindex` in metadata).
 - [List](https://tukarqr.my/list): Reference table of Malaysian banks and financial institutions that support DuitNow QR.
 

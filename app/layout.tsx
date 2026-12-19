@@ -14,9 +14,6 @@ import {
 } from "@/lib/site-config";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { Geist } from "next/font/google";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -30,23 +27,17 @@ export const viewport: Viewport = {
   ],
 };
 
+const HOME_TITLE = "Tukar QR DuitNow Kabur kepada QR Jelas — Percuma | Tukar QR";
+const HOME_DESCRIPTION =
+  "Tukar gambar DuitNow QR yang kabur atau tak boleh scan kepada QR digital yang jelas. Percuma, tanpa daftar, diproses dalam pelayar anda.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tukar QR — Jana semula DuitNow QR yang jelas",
+    default: HOME_TITLE,
     template: "%s | Tukar QR",
   },
-  description:
-    "Muat naik atau ambil gambar DuitNow QR yang tidak jelas dan jana semula QR digital yang lebih jelas, kemas, dan sedia digunakan.",
-  keywords: [
-    "tukar qr duitnow",
-    "qr duitnow tidak jelas",
-    "tukar gambar qr kepada qr digital",
-    "jana qr duitnow",
-    "imbas qr duitnow",
-    "duitnow qr regenerator",
-    "malaysia qr payment",
-  ],
+  description: HOME_DESCRIPTION,
   robots: {
     index: true,
     follow: true,
@@ -60,9 +51,8 @@ export const metadata: Metadata = {
     locale: "ms_MY",
     siteName: "Tukar QR",
     url: SITE_URL,
-    title: "Tukar QR — Jana semula DuitNow QR yang jelas",
-    description:
-      "Muat naik atau ambil gambar DuitNow QR yang tidak jelas dan jana semula QR digital yang lebih jelas, kemas, dan sedia digunakan.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -74,9 +64,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tukar QR — Jana semula DuitNow QR yang jelas",
-    description:
-      "Muat naik atau ambil gambar DuitNow QR yang tidak jelas dan jana semula QR digital yang lebih jelas, kemas, dan sedia digunakan.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {
@@ -114,6 +103,16 @@ const jsonLdWebApp = {
     "Ramai pengguna hanya mempunyai gambar DuitNow QR yang tidak jelas atau diambil menggunakan kamera. Dengan alat ini, anda boleh menukar gambar QR tersebut kepada QR digital yang kemas dan boleh digunakan semula untuk pembayaran.",
   applicationCategory: "UtilitiesApplication",
   url: SITE_URL,
+  image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+  screenshot: `${SITE_URL}/comparison-after.png`,
+  isAccessibleForFree: true,
+  featureList: [
+    "Tukar gambar DuitNow QR kabur kepada QR digital yang jelas",
+    "Muat naik, kamera, atau tampal imej (JPG, PNG, HEIC)",
+    "Proses sehingga 10 imej sekali gus dengan muat turun ZIP",
+    "Bingkai Malaysia National QR, nama bank, saiz 1:1 atau 3:4",
+    "Diproses sepenuhnya dalam pelayar — tiada imej dihantar ke pelayan",
+  ],
   operatingSystem: "Web",
   offers: {
     "@type": "Offer",
@@ -132,12 +131,9 @@ export default function RootLayout({
     <html
       lang="ms"
       suppressHydrationWarning
-      className={cn(GeistSans.variable, GeistMono.variable, "font-sans", geist.variable)}
+      className={cn(GeistSans.variable, GeistMono.variable, "font-sans")}
     >
       <head>
-        <link rel="preload" href={SITE_ICONS.favicon} as="image" />
-        <link rel="preload" href={SITE_ICONS.favicon32} as="image" />
-        <link rel="preload" href={SITE_ICONS.appleTouch} as="image" />
         {process.env.NODE_ENV === "production" && GA_MEASUREMENT_ID ? (
           <>
             <Script

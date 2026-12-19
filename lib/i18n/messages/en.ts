@@ -12,23 +12,21 @@ export const en: Messages = {
 
   // hero
   "hero.brand": "Tukar QR",
-  "hero.tagline": "Restore blurry DuitNow QR images to a clear digital QR",
+  "hero.tagline": "Turn a blurry DuitNow QR photo into a clear QR",
 
   // upload
-  "upload.title": "Upload DuitNow QR",
-  "upload.description": "Turn a blurry photo into a clear digital QR",
+  "upload.title": "Upload a DuitNow QR photo",
+  "upload.description": "Free, no sign-up, processed in your browser",
   "upload.tab.upload": "Upload",
   "upload.tab.camera": "Camera",
-  "upload.dropzone.title": "Drop your DuitNow QR image here",
+  "upload.dropzone.title": "Drop your blurry QR photo here",
   "upload.dropzone.hint.desktop": "or press {mod}+V to paste",
   "upload.dropzone.hint.mobile": "or choose from your gallery",
-  "upload.dropzone.aria.desktop":
-    "Upload a QR image. Drop it here or press Ctrl+V to paste.",
-  "upload.dropzone.aria.mobile":
-    "Upload a QR image from your gallery, or tap Paste image.",
+  "upload.dropzone.aria.desktop": "Upload a blurry or unscannable DuitNow QR photo. Drop it here or press Ctrl+V to paste. JPG, PNG or HEIC.",
+  "upload.dropzone.aria.mobile": "Upload a blurry or unscannable DuitNow QR photo from your gallery. JPG, PNG or HEIC.",
   "upload.input.aria": "Upload QR image",
   "upload.camera.title": "Open the camera to capture a DuitNow QR",
-  "upload.camera.hint": "The photo will be used to decode the QR",
+  "upload.camera.hint": "The photo is processed only in your browser",
   "upload.camera.input.aria": "Take QR photo",
   "upload.list.count": "{n}/10 images",
   "upload.list.hide": "Hide",

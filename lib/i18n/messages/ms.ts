@@ -12,23 +12,21 @@ export const ms: Messages = {
 
   // hero
   "hero.brand": "Tukar QR",
-  "hero.tagline": "Jadikan imej DuitNow QR kembali seperti asal",
+  "hero.tagline": "Tukar QR DuitNow kabur kepada QR yang jelas",
 
   // upload
-  "upload.title": "Muat naik DuitNow QR",
-  "upload.description": "Tukar gambar kabur kepada QR digital yang jelas",
+  "upload.title": "Muat naik gambar DuitNow QR",
+  "upload.description": "Percuma, tanpa daftar, diproses dalam pelayar",
   "upload.tab.upload": "Muat Naik",
   "upload.tab.camera": "Kamera",
-  "upload.dropzone.title": "Muat naik imej DuitNow QR di sini",
+  "upload.dropzone.title": "Letak gambar QR kabur di sini",
   "upload.dropzone.hint.desktop": "atau tekan {mod}+V untuk tampal",
   "upload.dropzone.hint.mobile": "atau pilih dari galeri",
-  "upload.dropzone.aria.desktop":
-    "Muat naik imej QR. Letak imej di sini atau tekan Ctrl+V untuk tampal.",
-  "upload.dropzone.aria.mobile":
-    "Muat naik imej QR dari galeri, atau ketik Tampal imej.",
+  "upload.dropzone.aria.desktop": "Muat naik gambar DuitNow QR yang kabur atau tak boleh scan. Letak imej di sini atau tekan Ctrl+V untuk tampal. Format JPG, PNG atau HEIC.",
+  "upload.dropzone.aria.mobile": "Muat naik gambar DuitNow QR yang kabur atau tak boleh scan dari galeri. Format JPG, PNG atau HEIC.",
   "upload.input.aria": "Muat Naik Imej QR",
   "upload.camera.title": "Buka kamera untuk ambil imej DuitNow QR",
-  "upload.camera.hint": "Gambar akan digunakan untuk dekod QR",
+  "upload.camera.hint": "Gambar diproses dalam pelayar anda sahaja",
   "upload.camera.input.aria": "Ambil Gambar QR",
   "upload.list.count": "{n}/10 imej",
   "upload.list.hide": "Sembunyikan",
