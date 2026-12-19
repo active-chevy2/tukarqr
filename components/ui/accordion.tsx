@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { cn } from "cn"
 import { Accordion as AccordionPrimitive } from "radix-ui"
-
-import { cn } from "@/lib/utils"
-import { ArrowDown01Icon, ArrowUp01Icon, Icon } from "@/components/ui/icon"
+import { HugeiconsIcon } from "@hugeicons/react"
+import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
 
 function Accordion({
   className,
@@ -51,8 +51,8 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <Icon icon={ArrowDown01Icon} data-slot="accordion-trigger-icon" size={16} className="pointer-events-none size-4 shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-        <Icon icon={ArrowUp01Icon} data-slot="accordion-trigger-icon" size={16} className="pointer-events-none hidden size-4 shrink-0 group-aria-expanded/accordion-trigger:inline" />
+        <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2} data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
+        <HugeiconsIcon icon={ArrowUp01Icon} strokeWidth={2} data-slot="accordion-trigger-icon" className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

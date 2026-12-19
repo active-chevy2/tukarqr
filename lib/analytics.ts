@@ -14,7 +14,6 @@ export type QrDecodeSource = "upload" | "camera";
 export type AppShareMethod = "native" | "clipboard";
 export type QrExportActionParam = "download" | "copy" | "share";
 export type AnalyticsTheme = "light" | "dark" | "system";
-export type McpCopyTarget = "endpoint" | "install" | "prompt";
 
 type EventParams = Record<string, string | number | boolean>;
 
@@ -181,14 +180,6 @@ export function trackRatingSubmit(input: {
     value: input.value,
     has_feedback: input.hasFeedback,
   });
-}
-
-/**
- * User copied the MCP endpoint, install JSON, or a sample prompt.
- * Event: tukarqr_mcp_copy — params: target (endpoint | install | prompt).
- */
-export function trackMcpCopy(target: McpCopyTarget): void {
-  trackEvent("tukarqr_mcp_copy", { target });
 }
 
 /**

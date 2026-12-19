@@ -17,7 +17,6 @@ Every event also includes `locale` (`ms` or `en`), `page` (pathname), and `theme
 | `tukarqr_app_share` | The site link is shared from the rating prompt | `method` (`native` or `clipboard`) |
 | `tukarqr_rating_submit` | A star rating is accepted | `value` (1–5), `has_feedback` |
 | `tukarqr_locale_change` | The language switcher is used | `to` |
-| `tukarqr_mcp_copy` | MCP endpoint, install JSON, or a prompt is copied | `target` (`endpoint`, `install`, or `prompt`) |
 
 Suggested funnel: `tukarqr_decode` → `tukarqr_download` → `tukarqr_share`.
 

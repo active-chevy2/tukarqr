@@ -14,6 +14,9 @@ import {
 } from "@/lib/site-config";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { Geist } from "next/font/google";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -129,7 +132,7 @@ export default function RootLayout({
     <html
       lang="ms"
       suppressHydrationWarning
-      className={cn(GeistSans.variable, GeistMono.variable, "font-sans")}
+      className={cn(GeistSans.variable, GeistMono.variable, "font-sans", geist.variable)}
     >
       <head>
         <link rel="preload" href={SITE_ICONS.favicon} as="image" />

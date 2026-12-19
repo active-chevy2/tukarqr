@@ -7,7 +7,6 @@ vi.mock("@/lib/site-config", () => ({
 import {
   trackAppShare,
   trackLocaleChange,
-  trackMcpCopy,
   trackQrCopy,
   trackQrDecode,
   trackQrDecodeFail,
@@ -133,7 +132,6 @@ describe("analytics events", () => {
       ratio: "1:1",
     });
     trackRatingSubmit({ value: 2, hasFeedback: true });
-    trackMcpCopy("endpoint");
     trackLocaleChange("en");
 
     expect(gtag).toHaveBeenCalledWith(
@@ -150,11 +148,6 @@ describe("analytics events", () => {
       "event",
       "tukarqr_rating_submit",
       expect.objectContaining({ value: 2, has_feedback: true })
-    );
-    expect(gtag).toHaveBeenCalledWith(
-      "event",
-      "tukarqr_mcp_copy",
-      expect.objectContaining({ target: "endpoint" })
     );
     expect(gtag).toHaveBeenCalledWith(
       "event",

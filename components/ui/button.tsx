@@ -1,8 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "cn"
 import { Slot } from "radix-ui"
-
-import { cn } from "@/lib/utils"
 
 export const actionButtonClassName =
   "h-auto min-h-11 w-full min-w-0 shrink px-2 py-2.5 text-center text-sm leading-snug whitespace-normal"
