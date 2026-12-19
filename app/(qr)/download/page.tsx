@@ -24,9 +24,9 @@ export const metadata: Metadata = {
       nosnippet: true,
       noimageindex: true,
       notranslate: true,
-      maxSnippet: 0,
-      maxImagePreview: "none",
-      maxVideoPreview: 0,
+      "maxSnippet": 0,
+      "maxImagePreview": "none",
+      "maxVideoPreview": 0,
     },
   },
 };
