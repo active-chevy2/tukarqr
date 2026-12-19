@@ -5,7 +5,6 @@ WORKDIR /app
 
 COPY package.json package-lock.json* ./
 COPY packages/qr-core/package.json ./packages/qr-core/package.json
-COPY mcp/package.json ./mcp/package.json
 
 RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
 
