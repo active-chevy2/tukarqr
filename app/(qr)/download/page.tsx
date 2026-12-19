@@ -12,7 +12,22 @@ export const metadata: Metadata = {
   },
   robots: {
     index: false,
-    follow: true,
+    follow: false,
+    noarchive: true,
+    nosnippet: true,
+    noimageindex: true,
+    notranslate: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noarchive: true,
+      nosnippet: true,
+      noimageindex: true,
+      notranslate: true,
+      maxSnippet: 0,
+      maxImagePreview: "none",
+      maxVideoPreview: 0,
+    },
   },
 };
 
