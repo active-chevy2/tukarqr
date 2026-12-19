@@ -61,9 +61,9 @@ export const metadata: Metadata = {
       nosnippet: true,
       noimageindex: true,
       notranslate: true,
-      maxSnippet: 0,
-      maxImagePreview: "none",
-      maxVideoPreview: 0,
+      "max-snippet": 0,
+      "max-image-preview": "none",
+      "max-video-preview": 0,
     },
   },
   openGraph: {
