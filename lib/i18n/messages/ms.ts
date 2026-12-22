@@ -19,12 +19,13 @@ export const ms: Messages = {
   "upload.description": "Percuma, tanpa daftar, diproses dalam pelayar",
   "upload.tab.upload": "Muat Naik",
   "upload.tab.camera": "Kamera",
-  "upload.dropzone.title": "Letak gambar QR kabur di sini",
+  "upload.dropzone.title": "Letak fail anda di sini",
   "upload.dropzone.hint.desktop": "atau tekan {mod}+V untuk tampal",
   "upload.dropzone.hint.mobile": "atau pilih dari galeri",
-  "upload.dropzone.aria.desktop": "Muat naik gambar DuitNow QR yang kabur atau tak boleh scan. Letak imej di sini atau tekan Ctrl+V untuk tampal. Format JPG, PNG atau HEIC.",
-  "upload.dropzone.aria.mobile": "Muat naik gambar DuitNow QR yang kabur atau tak boleh scan dari galeri. Format JPG, PNG atau HEIC.",
-  "upload.input.aria": "Muat Naik Imej QR",
+  "upload.dropzone.formats": "JPG, PNG, HEIC atau PDF, maksimum 30MB",
+  "upload.dropzone.aria.desktop": "Muat naik gambar DuitNow QR yang kabur atau tak boleh scan, atau PDF yang mengandunginya. Letak fail di sini atau tekan Ctrl+V untuk tampal. Format JPG, PNG, HEIC atau PDF.",
+  "upload.dropzone.aria.mobile": "Muat naik gambar DuitNow QR yang kabur atau tak boleh scan, atau PDF yang mengandunginya. Format JPG, PNG, HEIC atau PDF.",
+  "upload.input.aria": "Muat Naik Imej QR atau PDF",
   "upload.camera.title": "Buka kamera untuk ambil imej DuitNow QR",
   "upload.camera.hint": "Gambar diproses dalam pelayar anda sahaja",
   "upload.camera.input.aria": "Ambil Gambar QR",
@@ -41,12 +42,16 @@ export const ms: Messages = {
   "upload.item.status.errorFallback": "Dekod gagal.",
   "upload.item.remove.aria": "Buang Fail",
   "upload.item.preview.aria": "Pratonton {fileName}",
-  "upload.toast.dragImagesOnly":
-    "Sila seret fail imej sahaja (JPG, PNG, HEIC, dll.).",
+  "upload.toast.dragUnsupported":
+    "Sila seret fail imej atau PDF sahaja (JPG, PNG, HEIC, PDF, dll.).",
   "upload.toast.unsupportedFormat":
-    "Format fail tidak disokong. Sila gunakan JPG, PNG atau HEIC.",
+    "Format fail tidak disokong. Sila gunakan JPG, PNG, HEIC atau PDF.",
   "upload.toast.batchLimit":
     "Had maksimum {n} fail. Sebahagian fail tidak ditambah.",
+  "upload.toast.pdfCodeLimit":
+    "PDF ini mengandungi lebih banyak QR daripada had senarai {n} item. Selebihnya tidak ditambah.",
+  "upload.toast.pdfPageLimit":
+    "Hanya {n} halaman pertama PDF ini disemak.",
   "upload.toast.decodeSuccess": "{n} QR dikesan dan diproses.",
 
   // result
@@ -244,17 +249,25 @@ export const ms: Messages = {
 
   // errors
   "errors.decode.tooLargeSize":
-    "Imej terlalu besar. Saiz fail maksimum ialah 30MB.",
+    "Fail terlalu besar. Saiz fail maksimum ialah 30MB.",
   "errors.decode.tooLargeResolution":
     "Imej terlalu besar. Resolusi maksimum ialah 4096px setiap sisi.",
   "errors.decode.unsupportedFormat":
-    "Format imej tidak disokong. Sila gunakan JPG, PNG atau HEIC.",
+    "Format fail tidak disokong. Sila gunakan JPG, PNG, HEIC atau PDF.",
   "errors.decode.corruptFile":
     "Fail imej rosak atau tidak boleh dibaca. Sila cuba fail lain.",
   "errors.decode.noQr":
     "Tiada kod QR dikesan dalam imej ini. Pastikan imej mengandungi kod QR yang jelas.",
   "errors.decode.blurry":
     "Imej QR tidak jelas atau kabur. Sila ambil gambar yang lebih jelas.",
+  "errors.pdf.noQr":
+    "Tiada kod QR dikesan dalam PDF ini. Pastikan PDF mengandungi kod QR yang jelas.",
+  "errors.pdf.password":
+    "PDF ini dilindungi kata laluan. Buang kata laluan, atau muat naik tangkap skrin QR tersebut.",
+  "errors.pdf.corrupt":
+    "Fail PDF rosak atau tidak boleh dibaca. Sila cuba fail lain.",
+  "errors.pdf.readFail":
+    "PDF ini tidak dapat dibaca. Semak sambungan internet anda dan cuba lagi.",
   "errors.duitnow.invalidFormat":
     "Format DuitNow QR tidak sah. Kod QR mungkin rosak atau bukan DuitNow QR pembayaran.",
   "errors.duitnow.notDuitNow":

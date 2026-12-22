@@ -52,9 +52,17 @@ import {
   SUPPORTED_MIME_TYPES,
   SUPPORTED_EXTENSIONS,
   isHeicFile,
+  isPdfFile,
   convertHeicToJpeg,
 } from "@/lib/image-validation";
 import { preprocessAndDecode } from "@/lib/qr-decode";
+import {
+  MAX_PDF_PAGES,
+  extractQrCodesFromPdf,
+  type PdfQrCode,
+  type PdfQrResult,
+} from "@/lib/pdf-qr";
+import { loadPdfQrEngine } from "@/lib/pdf-qr-engine";
 import {
   isDuitNowQr,
   parseEmvCoMerchantName,
@@ -94,6 +102,22 @@ function createItem(
     progress: 0,
     source,
   };
+}
+
+/** Turn a QR found in a PDF into a finished item, previewed as its crop */
+async function createPdfResultItem(
+  pdf: File,
+  { payload, pageNumber, canvas }: PdfQrCode
+): Promise<UploadItem & { payload: string }> {
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/png")
+  );
+  if (!blob) throw new Error("Unable to create the QR preview");
+  const baseName = pdf.name.replace(/\.pdf$/i, "");
+  const file = new File([blob], `${baseName}-p${pageNumber}.png`, {
+    type: "image/png",
+  });
+  return { ...createItem(file), status: "success", progress: 100, payload };
 }
 
 function isPageScrollable(): boolean {
@@ -596,17 +620,105 @@ export function QrApp() {
     [updateItem, t]
   );
 
+  const processPdf = useCallback(
+    async (
+      item: UploadItem & { payload?: string },
+      signal: AbortSignal,
+      maxCodes: number,
+      batchSize: number
+    ): Promise<number> => {
+      const { id, file } = item;
+
+      function fail(error: string): number {
+        updateItem(id, { status: "failed", progress: 100, error });
+        if (batchSize <= 1) toast.error(error);
+        return 0;
+      }
+
+      updateItem(id, { status: "decoding", progress: 0 });
+
+      let result: PdfQrResult;
+      let items: (UploadItem & { payload: string })[] = [];
+      try {
+        const [engine, buffer] = await Promise.all([
+          loadPdfQrEngine(),
+          file.arrayBuffer(),
+        ]);
+        result = await extractQrCodesFromPdf(new Uint8Array(buffer), engine, {
+          maxCodes,
+          signal,
+        });
+        if (result.status === "found") {
+          items = await Promise.all(
+            result.codes.map((code) => createPdfResultItem(file, code))
+          );
+        }
+      } catch {
+        return signal.aborted ? 0 : fail(t("errors.pdf.readFail"));
+      }
+      if (signal.aborted) return 0;
+
+      switch (result.status) {
+        case "aborted":
+          return 0;
+        case "password":
+          return fail(t("errors.pdf.password"));
+        case "corrupt":
+          return fail(t("errors.pdf.corrupt"));
+        case "notDuitNow":
+          return fail(mapDecodeErrorToMessage(result.reason, t));
+        case "noQr":
+          if (result.hasSkippedPages)
+            toast.warning(t("upload.toast.pdfPageLimit", { n: MAX_PDF_PAGES }));
+          return fail(t("errors.pdf.noQr"));
+        case "found":
+          setResults((prev) =>
+            prev.flatMap((r) => (r.id === id ? items : [r]))
+          );
+          if (result.hasMoreCodes)
+            toast.warning(t("upload.toast.pdfCodeLimit", { n: MAX_BATCH_SIZE }));
+          if (result.hasSkippedPages)
+            toast.warning(t("upload.toast.pdfPageLimit", { n: MAX_PDF_PAGES }));
+          return items.length;
+      }
+    },
+    [updateItem, t]
+  );
+
   const processQueue = useCallback(
     async (currentResults: (UploadItem & { payload?: string })[]) => {
       if (processingRef.current) return;
 
-      const pending = currentResults.filter((r) => r.status === "pending");
-      if (pending.length === 0) return;
+      const allPending = currentResults.filter((r) => r.status === "pending");
+      if (allPending.length === 0) return;
+      const pendingPdfs = allPending.filter((r) => isPdfFile(r.file));
+      const pending = allPending.filter((r) => !isPdfFile(r.file));
 
       processingRef.current = true;
       decodeAbortRef.current?.abort();
       decodeAbortRef.current = new AbortController();
       const signal = decodeAbortRef.current.signal;
+
+      let pdfSuccess = 0;
+      let pdfFail = 0;
+      let itemCount = currentResults.length;
+      for (const item of pendingPdfs) {
+        if (signal.aborted) break;
+        // The PDF's own slot is freed when its QR codes take its place.
+        const found = await processPdf(
+          item,
+          signal,
+          Math.max(1, MAX_BATCH_SIZE - itemCount + 1),
+          allPending.length
+        );
+        if (signal.aborted) break;
+        if (found > 0) {
+          pdfSuccess += found;
+          itemCount += found - 1;
+        } else {
+          pdfFail += 1;
+        }
+      }
 
       const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
       const concurrency = isMobile
@@ -696,7 +808,7 @@ export function QrApp() {
               signal,
               canvasPool[j] ?? undefined,
               toUse?.[j],
-              pending.length
+              allPending.length
             )
           )
         );
@@ -719,12 +831,30 @@ export function QrApp() {
       }
 
       processingRef.current = false;
-      const successCount = uploadSuccess + cameraSuccess;
+      // Files added while this batch ran, or cut off when it was aborted, are
+      // still waiting. A new array re-runs the effect that starts the queue.
+      const wasAborted = signal.aborted;
+      setResults((prev) => {
+        const isWaiting = (r: UploadItem) =>
+          r.status === "pending" || (wasAborted && r.status === "decoding");
+        if (!prev.some(isWaiting)) return prev;
+        return prev.map((r) =>
+          isWaiting(r) ? { ...r, status: "pending", progress: 0 } : r
+        );
+      });
+
+      const successCount = uploadSuccess + cameraSuccess + pdfSuccess;
       if (uploadSuccess > 0) {
         trackQrDecode({ count: uploadSuccess, source: "upload" });
       }
       if (cameraSuccess > 0) {
         trackQrDecode({ count: cameraSuccess, source: "camera" });
+      }
+      if (pdfSuccess > 0) {
+        trackQrDecode({ count: pdfSuccess, source: "pdf" });
+      }
+      if (pdfFail > 0) {
+        trackQrDecodeFail({ count: pdfFail, source: "pdf" });
       }
       if (uploadFail > 0) {
         trackQrDecodeFail({ count: uploadFail, source: "upload" });
@@ -736,7 +866,7 @@ export function QrApp() {
         toast.success(t("upload.toast.decodeSuccess", { n: successCount }));
       }
     },
-    [processSingleFile, t]
+    [processSingleFile, processPdf, t]
   );
 
   useEffect(() => {
@@ -771,11 +901,12 @@ export function QrApp() {
 
     if (!validFiles.length) return;
 
+    const freeSlots = Math.max(0, MAX_BATCH_SIZE - results.length);
     const toAdd = validFiles
-      .slice(0, MAX_BATCH_SIZE - results.length)
+      .slice(0, freeSlots)
       .map((file) => createItem(file, source));
 
-    if (validFiles.length > MAX_BATCH_SIZE) {
+    if (validFiles.length > freeSlots) {
       toast.error(t("upload.toast.batchLimit", { n: MAX_BATCH_SIZE }));
     }
 

@@ -8,8 +8,8 @@ Every event also includes `locale` (`ms` or `en`), `page` (pathname), and `theme
 
 | Event | When it fires | Extra params |
 | --- | --- | --- |
-| `tukarqr_decode` | A decode batch succeeds | `count`, `source` (`upload` or `camera`) |
-| `tukarqr_decode_fail` | Images in that batch fail | `count`, `source` |
+| `tukarqr_decode` | A decode batch succeeds | `count`, `source` (`upload`, `camera` or `pdf`) |
+| `tukarqr_decode_fail` | Images or PDFs in that batch fail | `count`, `source` |
 | `tukarqr_download` | A PNG or ZIP download succeeds | `export_source` (`single` or `bulk`), `layout`, `ratio`, `file_count` (bulk only) |
 | `tukarqr_share` | Native share of a QR image succeeds | `export_source` (`single`), `layout`, `ratio` |
 | `tukarqr_copy` | Clipboard copy of a QR image succeeds | `layout`, `ratio` |

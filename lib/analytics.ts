@@ -10,7 +10,7 @@ declare global {
 export type QrExportSource = "single" | "bulk";
 export type QrLayoutParam = "duitnow" | "plain";
 export type QrRatioParam = "1:1" | "3:4";
-export type QrDecodeSource = "upload" | "camera";
+export type QrDecodeSource = "upload" | "camera" | "pdf";
 export type AppShareMethod = "native" | "clipboard";
 export type QrExportActionParam = "download" | "copy" | "share";
 export type AnalyticsTheme = "light" | "dark" | "system";
@@ -66,7 +66,7 @@ function trackEvent(name: string, params?: EventParams): void {
 
 /**
  * User successfully decoded one or more QR images.
- * Event: tukarqr_decode — params: count, source (upload | camera).
+ * Event: tukarqr_decode — params: count, source (upload | camera | pdf).
  */
 export function trackQrDecode(input: {
   count: number;
