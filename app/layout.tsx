@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const HOME_TITLE = "Tukar QR DuitNow Kabur kepada QR Jelas — Percuma | Tukar QR";
+const HOME_TITLE = "Tukar QR DuitNow Kabur kepada QR Jelas";
 const HOME_DESCRIPTION =
   "Tukar gambar DuitNow QR yang kabur atau tak boleh scan kepada QR digital yang jelas. Percuma, tanpa daftar, diproses dalam pelayar anda.";
 

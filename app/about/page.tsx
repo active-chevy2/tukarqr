@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { GithubStarsButton } from "@/components/github-stars-button";
 import { AboutContent } from "./about-content";
 import { SITE_URL, ABOUT_OG_IMAGE } from "@/lib/site-config";
 
-const ABOUT_TITLE = "Tentang Tukar QR — Cara Tukar QR DuitNow Kabur";
+const ABOUT_TITLE = "Tentang Tukar QR";
 
 export const metadata: Metadata = {
   title: {
@@ -33,5 +34,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <AboutContent githubStars={<GithubStarsButton />} />;
+  return (
+    <>
+      <BreadcrumbJsonLd name="Tentang" path="/about" />
+      <AboutContent githubStars={<GithubStarsButton />} />
+    </>
+  );
 }

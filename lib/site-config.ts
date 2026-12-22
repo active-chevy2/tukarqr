@@ -6,9 +6,9 @@ export const ABOUT_OG_IMAGE = "/about.png";
 
 /** Last content change per indexed page. Update when the page copy changes. */
 export const PAGE_LAST_MODIFIED = {
-  home: "2026-12-19",
-  about: "2026-12-19",
-  list: "2026-11-12",
+  home: "2026-12-22",
+  about: "2026-12-22",
+  list: "2026-12-22",
 } as const;
 
 export const SITE_ICONS = {
