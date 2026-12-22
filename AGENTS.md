@@ -1,15 +1,33 @@
-# AGENTS.md
+# TukarQR
 
-## Cursor Cloud specific instructions
+Turns photos and PDFs of DuitNow QR codes into clean, scannable ones. All QR processing stays in the browser, so never send images or codes to a server. Next.js 16 static export (`output: "export"`) on Cloudflare Pages, React 19, Tailwind 4. There is no backend or database, except one Pages Function for ratings. Package manager is npm.
 
-- **Stack**: Next.js 16 (App Router, static export), React 19, TypeScript 5, Tailwind CSS 4, shadcn/ui. Fully client-side — no backend, no database.
-- **Package manager**: npm (`package-lock.json`). Run `npm install` to restore dependencies.
-- **Dev server**: `npm run dev` starts on `localhost:3000`.
-- **Scripts**: `npm run lint` (ESLint), `npm run test` (Vitest), `npm run build` (static export).
-- **Pre-existing lint errors**: The repo has ~9 `react-hooks/set-state-in-effect` errors and a few `@next/next/no-img-element` warnings. These are pre-existing and not caused by agent changes.
-- **Env vars**: Optional `NEXT_PUBLIC_SITE_URL` (defaults to `https://tukarqr.my`) and `NEXT_PUBLIC_GA_MEASUREMENT_ID` (defaults to `G-HNKBBJPS5M`). Star ratings use a Pages Function at `/api/rating`; set the runtime secret `DISCORD_RATING_WEBHOOK_URL` in Cloudflare Pages. The function also falls back to `NEXT_PUBLIC_DISCORD_RATING_WEBHOOK_URL` (Pages setting); never reference it in client code. Local `npm run dev` does not run Pages Functions, so rating submit fails until you use `npx wrangler pages dev out` after a production build, or deploy.
-- **Analytics**: Client events live in `lib/analytics.ts` (`tukarqr_decode`, `tukarqr_download`, `tukarqr_share`, `tukarqr_copy`, `tukarqr_app_share`, plus fail/rating/locale events). They fire only when `NODE_ENV` is production. Catalog and GA4 admin checklist: `docs/analytics.md`. Every event also sends `locale`, `page`, and `theme`. Consent Mode defaults to analytics granted and ads denied.
-- **Static export**: `next build` produces a fully static site (`output: "export"` in `next.config.ts`). No server runtime needed.
+shadcn/ui here is still on **Radix** (`radix-ui`), not Base UI. Follow the components in `components/ui/`.
+
+## Commands
+
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Dev server. Doesn't run Pages Functions |
+| `npm run lint` | ESLint. `react-hooks/set-state-in-effect` errors and `no-img-element` warnings already exist: don't add new ones |
+| `npm test` | Vitest |
+| `npm run test:core` | Tests for `packages/qr-core` |
+| `npm run build` | Static site in `out/` |
+
+## Layout
+
+- `packages/qr-core` (`@tukarqr/qr-core`) is an npm workspace that exports TypeScript source with no build step. `lib/emvco.ts`, `lib/qr-render.ts` and `lib/duitnow-acquirer-ids.ts` use it.
+- `functions/api/rating.ts` sends star ratings to Discord. To test it locally, run `npm run build`, then `npx wrangler pages dev out`.
+
+## Environment
+
+- `DISCORD_RATING_WEBHOOK_URL`: runtime secret in Cloudflare Pages. The function falls back to `NEXT_PUBLIC_DISCORD_RATING_WEBHOOK_URL`. Never use either one in client code.
+- `NEXT_PUBLIC_SITE_URL`: optional, defaults to `https://tukarqr.my`.
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: optional, has a default in code.
+
+## Analytics
+
+Events live in `lib/analytics.ts` and fire only in production. Each one also sends `locale`, `page` and `theme`. Consent Mode defaults to analytics granted and ads denied. When you add or change an event, update [`docs/analytics.md`](docs/analytics.md).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
