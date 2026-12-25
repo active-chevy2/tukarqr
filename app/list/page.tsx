@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/breadcrumb-json-ld";
 import { ListContent } from "./list-content";
 import acquirersData from "@/lib/duitnow-acquirers.json";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/site-config";
 
-const listPageTitle =
-  "Senarai bank dan institusi kewangan yang menyokong DuitNow QR di Malaysia.";
+const listPageTitle = "Senarai Bank DuitNow QR di Malaysia";
+const listPageDescription = `Senarai penuh ${acquirersData.acquirers.length} bank dan institusi kewangan yang menyokong DuitNow QR di Malaysia — termasuk Maybank, CIMB, Public Bank dan RHB. Diselaraskan daripada PayNet.`;
 
 export const metadata: Metadata = {
   title: {
     absolute: listPageTitle,
   },
-  description: listPageTitle,
+  description: listPageDescription,
   alternates: {
     canonical: `${SITE_URL}/list`,
   },
   openGraph: {
     title: listPageTitle,
-    description: listPageTitle,
+    description: listPageDescription,
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: listPageTitle,
-    description: listPageTitle,
+    description: listPageDescription,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -42,5 +43,10 @@ export default function ListPage() {
   }));
   const sourceUrl = acquirersData.source;
 
-  return <ListContent acquirers={acquirers} sourceUrl={sourceUrl} />;
+  return (
+    <>
+      <BreadcrumbJsonLd name="Senarai Bank" path="/list" />
+      <ListContent acquirers={acquirers} sourceUrl={sourceUrl} />
+    </>
+  );
 }

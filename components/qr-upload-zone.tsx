@@ -28,6 +28,7 @@ import {
 } from "@/components/file-upload-item";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
+import { isPdfFile } from "@/lib/image-validation";
 
 export interface UploadItem {
   id: string;
@@ -52,12 +53,15 @@ interface QrUploadZoneProps {
   isSingleMode?: boolean;
 }
 
-const IMAGE_ACCEPT = "image/*,.heic,.heif,.avif";
+const UPLOAD_ACCEPT = "image/*,.heic,.heif,.avif,application/pdf,.pdf";
 
-function filterImageFiles(files: FileList | null): File[] {
+function filterSupportedFiles(files: FileList | null): File[] {
   if (!files?.length) return [];
   return Array.from(files).filter(
-    (f) => f.type?.startsWith("image/") || /\.(heic|heif|avif)(\?.*)?$/i.test(f.name)
+    (f) =>
+      f.type?.startsWith("image/") ||
+      /\.(heic|heif|avif)(\?.*)?$/i.test(f.name) ||
+      isPdfFile(f)
   );
 }
 
@@ -100,8 +104,8 @@ export function QrUploadZone({
     function handlePaste(e: ClipboardEvent) {
       const files = e.clipboardData?.files;
       if (!files?.length) return;
-      const imageFiles = filterImageFiles(files);
-      if (!imageFiles.length) return;
+      const supportedFiles = filterSupportedFiles(files);
+      if (!supportedFiles.length) return;
       const target = e.target as HTMLElement;
       if (
         target.tagName === "INPUT" ||
@@ -110,7 +114,7 @@ export function QrUploadZone({
       )
         return;
       e.preventDefault();
-      onFilesSelect(imageFiles);
+      onFilesSelect(supportedFiles);
     }
 
     document.addEventListener("paste", handlePaste);
@@ -120,10 +124,10 @@ export function QrUploadZone({
   function handlePasteOnZone(e: React.ClipboardEvent) {
     const files = e.clipboardData?.files;
     if (files?.length) {
-      const imageFiles = filterImageFiles(files);
-      if (imageFiles.length) {
+      const supportedFiles = filterSupportedFiles(files);
+      if (supportedFiles.length) {
         e.preventDefault();
-        onFilesSelect(imageFiles);
+        onFilesSelect(supportedFiles);
       }
     }
   }
@@ -138,11 +142,11 @@ export function QrUploadZone({
 
   function handleDrop(e: React.DragEvent) {
     e.preventDefault();
-    const imageFiles = filterImageFiles(e.dataTransfer.files);
-    if (imageFiles.length) {
-      onFilesSelect(imageFiles);
+    const supportedFiles = filterSupportedFiles(e.dataTransfer.files);
+    if (supportedFiles.length) {
+      onFilesSelect(supportedFiles);
     } else if (e.dataTransfer.files?.length) {
-      toast.error(t("upload.toast.dragImagesOnly"));
+      toast.error(t("upload.toast.dragUnsupported"));
     }
   }
 
@@ -332,11 +336,14 @@ export function QrUploadZone({
                     t("upload.dropzone.hint.mobile")
                   )}
                 </p>
+                <p className="text-[11px] leading-[1.45] tracking-[0.02em] text-muted-foreground text-center">
+                  {t("upload.dropzone.formats")}
+                </p>
               </>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept={IMAGE_ACCEPT}
+                accept={UPLOAD_ACCEPT}
                 multiple
                 aria-label={t("upload.input.aria")}
                 className="hidden"

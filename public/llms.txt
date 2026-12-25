@@ -7,13 +7,13 @@
 ## Site
 
 - [Home — Tukar QR](https://tukarqr.my): Main tool (decode → validate DuitNow → regenerate QR).
-- [About](https://tukarqr.my/about): Product and privacy context (Malay `/tentang` redirects here).
+- [About](https://tukarqr.my/about): Product and privacy context.
 - [Download](https://tukarqr.my/download): Download/copy flow for regenerated QR artwork (used from the tool; `noindex` in metadata).
 - [List](https://tukarqr.my/list): Reference table of Malaysian banks and financial institutions that support DuitNow QR.
 
 ## What it does
 
-- Accepts QR photos (JPG, PNG, HEIC/HEIF via client-side conversion), validates **Malaysia DuitNow / EMVCo merchant QR** payloads, then draws a new QR with optional **bank name** on the artwork.
+- Accepts QR photos (JPG, PNG, HEIC/HEIF via client-side conversion) and PDFs that contain a QR, validates **Malaysia DuitNow / EMVCo merchant QR** payloads, then draws a new QR with optional **bank name** on the artwork.
 - **Exports**: PNG copy/download, Malaysia National QR-style frame, square or rounded modules, 1:1 or 3:4 aspect, white or transparent background.
 - **UX**: Responsive layout, dialog/drawer, lightbox preview, onboarding and privacy modal, theme (light/dark), clipboard image paste (Ctrl+V / ⌘V).
 
@@ -24,7 +24,7 @@
 ## Stack (reference)
 
 - Next.js (App Router, static export), React, TypeScript, Tailwind CSS 4, shadcn/ui + Radix, Framer Motion, Sonner, Vaul.
-- QR: jsQR, ZXing (`@zxing/browser`), `qrcode`; HEIC: heic2any; ZIP: JSZip. Tests: Vitest.
+- QR: jsQR, ZXing (`@zxing/browser`), `qrcode`; PDF: pdf.js, `zxing-wasm`; HEIC: heic2any; ZIP: JSZip. Tests: Vitest.
 
 ## Optional
 

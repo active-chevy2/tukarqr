@@ -12,7 +12,7 @@ fully client-side Next.js app for regenerating DuitNow QR images in the browser.
 
 ## Development setup
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 22.13+ and npm.
 
 ```bash
 git clone https://github.com/shahrulestar/qrkita.git

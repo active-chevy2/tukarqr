@@ -12,23 +12,22 @@ export const en: Messages = {
 
   // hero
   "hero.brand": "Tukar QR",
-  "hero.tagline": "Restore blurry DuitNow QR images to a clear digital QR",
+  "hero.tagline": "Turn a blurry DuitNow QR photo into a clear QR",
 
   // upload
-  "upload.title": "Upload DuitNow QR",
-  "upload.description": "Turn a blurry photo into a clear digital QR",
+  "upload.title": "Upload a DuitNow QR photo",
+  "upload.description": "Free, no sign-up, processed in your browser",
   "upload.tab.upload": "Upload",
   "upload.tab.camera": "Camera",
-  "upload.dropzone.title": "Drop your DuitNow QR image here",
+  "upload.dropzone.title": "Drop your file here",
   "upload.dropzone.hint.desktop": "or press {mod}+V to paste",
   "upload.dropzone.hint.mobile": "or choose from your gallery",
-  "upload.dropzone.aria.desktop":
-    "Upload a QR image. Drop it here or press Ctrl+V to paste.",
-  "upload.dropzone.aria.mobile":
-    "Upload a QR image from your gallery, or tap Paste image.",
-  "upload.input.aria": "Upload QR image",
+  "upload.dropzone.formats": "JPG, PNG, HEIC or PDF, up to 30MB",
+  "upload.dropzone.aria.desktop": "Upload a blurry or unscannable DuitNow QR photo, or a PDF that contains one. Drop it here or press Ctrl+V to paste. JPG, PNG, HEIC or PDF.",
+  "upload.dropzone.aria.mobile": "Upload a blurry or unscannable DuitNow QR photo, or a PDF that contains one. JPG, PNG, HEIC or PDF.",
+  "upload.input.aria": "Upload QR image or PDF",
   "upload.camera.title": "Open the camera to capture a DuitNow QR",
-  "upload.camera.hint": "The photo will be used to decode the QR",
+  "upload.camera.hint": "The photo is processed only in your browser",
   "upload.camera.input.aria": "Take QR photo",
   "upload.list.count": "{n}/10 images",
   "upload.list.hide": "Hide",
@@ -43,12 +42,16 @@ export const en: Messages = {
   "upload.item.status.errorFallback": "Decode failed.",
   "upload.item.remove.aria": "Remove File",
   "upload.item.preview.aria": "Preview {fileName}",
-  "upload.toast.dragImagesOnly":
-    "Drop image files only (JPG, PNG, HEIC, and similar).",
+  "upload.toast.dragUnsupported":
+    "Drop image or PDF files only (JPG, PNG, HEIC, PDF, and similar).",
   "upload.toast.unsupportedFormat":
-    "Unsupported file format. Use JPG, PNG, or HEIC.",
+    "Unsupported file format. Use JPG, PNG, HEIC, or PDF.",
   "upload.toast.batchLimit":
     "Maximum {n} files. Some files were not added.",
+  "upload.toast.pdfCodeLimit":
+    "This PDF has more QR codes than fit in the {n}-item list. The rest were not added.",
+  "upload.toast.pdfPageLimit":
+    "Only the first {n} pages of this PDF were checked.",
   "upload.toast.decodeSuccess": "{n} QR codes detected and processed.",
 
   // result
@@ -242,17 +245,25 @@ export const en: Messages = {
 
   // errors
   "errors.decode.tooLargeSize":
-    "Image is too large. Maximum file size is 30MB.",
+    "File is too large. Maximum file size is 30MB.",
   "errors.decode.tooLargeResolution":
     "Image is too large. Maximum resolution is 4096px per side.",
   "errors.decode.unsupportedFormat":
-    "Unsupported image format. Use JPG, PNG, or HEIC.",
+    "Unsupported file format. Use JPG, PNG, HEIC, or PDF.",
   "errors.decode.corruptFile":
     "The image file is damaged or unreadable. Try another file.",
   "errors.decode.noQr":
     "No QR code found in this image. Make sure the image shows a clear QR code.",
   "errors.decode.blurry":
     "The QR image is unclear or blurry. Take a clearer photo.",
+  "errors.pdf.noQr":
+    "No QR code found in this PDF. Make sure it contains a clear QR code.",
+  "errors.pdf.password":
+    "This PDF is password-protected. Remove the password, or upload a screenshot of the QR.",
+  "errors.pdf.corrupt":
+    "The PDF is damaged or unreadable. Try another file.",
+  "errors.pdf.readFail":
+    "Couldn't read this PDF. Check your connection and try again.",
   "errors.duitnow.invalidFormat":
     "Invalid DuitNow QR format. The code may be damaged or not a payment DuitNow QR.",
   "errors.duitnow.notDuitNow":

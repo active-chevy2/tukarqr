@@ -12,19 +12,25 @@ export const SUPPORTED_MIME_TYPES = [
   "image/tiff",
   "image/heic",
   "image/heif",
+  "application/pdf",
 ];
 
 export const SUPPORTED_EXTENSIONS =
-  /\.(jpg|jpeg|png|gif|webp|bmp|heic|heif|tiff|tif|avif)(\?.*)?$/i;
+  /\.(jpg|jpeg|png|gif|webp|bmp|heic|heif|tiff|tif|avif|pdf)(\?.*)?$/i;
 
 const HEIC_MIME_TYPES = ["image/heic", "image/heif"];
 const HEIC_EXTENSIONS = /\.(heic|heif)(\?.*)?$/i;
+const PDF_EXTENSION = /\.pdf(\?.*)?$/i;
 
 export function isHeicFile(file: File): boolean {
   return (
     (file.type && HEIC_MIME_TYPES.includes(file.type)) ||
     HEIC_EXTENSIONS.test(file.name)
   );
+}
+
+export function isPdfFile(file: File): boolean {
+  return file.type === "application/pdf" || PDF_EXTENSION.test(file.name);
 }
 
 export async function convertHeicToJpeg(blob: Blob): Promise<Blob> {

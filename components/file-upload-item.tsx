@@ -22,6 +22,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { ImagePreviewDialog } from "@/components/image-preview-dialog";
 import { useT } from "@/lib/i18n";
+import { isPdfFile } from "@/lib/image-validation";
 
 export type FileUploadStatus = "pending" | "decoding" | "success" | "failed";
 
@@ -140,7 +141,8 @@ export function FileUploadItem({
     allowPreview && (status === "success" || status === "failed") && imageUrl;
 
   useEffect(() => {
-    if (file && (status === "success" || status === "failed")) {
+    // A PDF can't be shown in an <img>; the status icon is used instead.
+    if (file && !isPdfFile(file) && (status === "success" || status === "failed")) {
       const url = URL.createObjectURL(file);
       setImageUrl(url);
       return () => {
